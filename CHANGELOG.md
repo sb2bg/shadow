@@ -31,6 +31,8 @@ MINOR changes (backwards-compatible):
   interfaces and through the simulated network. The new design supports setting
   separate rate limits for network interface devices, and introduces a global
   CoDel queue on the upstream side (in addition to the downstream side).
+* Writes that fail with `EPIPE` on pipes, unix stream sockets, and TCP sockets
+  now raise `SIGPIPE`, unless `MSG_NOSIGNAL` is set. (#2075)
   
 
 PATCH changes (bugfixes):
